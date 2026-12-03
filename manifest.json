@@ -1,0 +1,21 @@
+{
+  "name": "SchrijfMaatje NL — Echt Nederlands Handschrift",
+  "short_name": "SchrijfMaatje",
+  "description": "Webapp voor kinderen om Nederlands schrijven met een pen te oefenen met voorbeelden van echt menselijk handschrift.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f5ef",
+  "theme_color": "#ea580c",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
