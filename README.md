@@ -13,8 +13,8 @@ A lightweight, phone- and tablet-friendly **Dutch handwriting guide** designed f
 2. **Real Human Handwriting Examples (Not Generated)**:
    - **6 Real Human Stylus Writers** (`data/human-strokes.json`, curated from *UJIpenchars2*, CC BY 4.0): Replay real human pen stroke order on Dutch 4-line ruling (`Normaal` or `Langzaam` slow mode) with start dots before writing on paper.
    - **Real Pen-on-Paper Dutch Specimens** (`assets/real-samples/`):
-     - Cropped letter cards (`Aa`–`Zz`, `ij`) and real sentence written with blue pen on Dutch 4-line paper (WikiKids, CC BY 3.0).
-     - Classic Dutch *Letterkaart II R* (`schoonschrift.jpg`, Public Domain), 1936 Wassenaar postcard (`krabbendijke.jpg`, Public Domain), and 1938 handwritten letter (`lier1938.jpg`, Public Domain).
+     - Modern 1962 blue ballpoint Dutch postcard (`crebolder1962.jpg`, CC BY-SA 4.0) and zoomed lines (`crebolder_lines.jpg`).
+     - Classic Dutch cursive postcard (`koog1900.jpg`, `koog_text.jpg`, Public Domain), 1936 Wassenaar postcard (`krabbendijke.jpg`, Public Domain), 1915 Roermond postcard (`roermond1915.jpg`, Public Domain), 1938 Lier handwritten letter (`lier1938.jpg`, Public Domain), and 1948 Amoëne van Haersolte manuscript (`haersolte1948.jpg`, Public Domain).
    - **Optional Parent / Home Example (`Eigen voorbeeld`)**: Parents can record their own real handwriting example once and share it across devices via JSON export/import.
 
 3. **Real-Paper Companion Ergonomics**:

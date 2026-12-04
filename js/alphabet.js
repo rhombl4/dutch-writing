@@ -57,18 +57,35 @@ export function validateDutchText(raw) {
 }
 
 /**
- * Maps a Dutch letter to the real pen-on-paper schoolschrift crop filename.
+ * Curated real pen-on-paper Dutch handwriting photos (100% authentic human writing, zero computer fonts).
  */
-export function getSchoolschriftCrop(char) {
-  if (char === 'ij' || char === 'IJ') return 'assets/real-samples/letters/ij.png';
-  const base = char.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const upper = base.toUpperCase();
-  if (upper === 'Y') return 'assets/real-samples/letters/Y_ij.png';
-  if (/^[A-Z]$/.test(upper)) {
-    return `assets/real-samples/letters/${upper}${upper.toLowerCase()}.png`;
+export const REAL_PAPER_SAMPLES = {
+  modernBallpoint: {
+    src: 'assets/real-samples/crebolder_lines.jpg',
+    title: 'Echt alledaags handschrift (balpen, 1962)',
+    caption: 'Echte Nederlandse handgeschreven kaart met blauwe balpen: “We zijn juist aangekomen... Op de kaart kunt u...”. (CC BY-SA 4.0)'
+  },
+  classicCursive: {
+    src: 'assets/real-samples/koog_text.jpg',
+    title: 'Echt verbonden schrift (kroontjespen op papier)',
+    caption: 'Echte Nederlandse briefkaart: “Ik zeg u dank voor de briefkaart. Grootmoeder is goed en zal Donderdag thuis zijn.” (Publiek domein)'
+  },
+  wassenaar1936: {
+    src: 'assets/real-samples/krabbendijke.jpg',
+    title: 'Echte Nederlandse ansichtkaart (Wassenaar, 1936)',
+    caption: 'Blauwe inkt op ansichtkaart: “fam. Kloprogge, Van Zuylen v. Nijeveltstraat, Wassenaar”. (Publiek domein)'
+  },
+  roermond1915: {
+    src: 'assets/real-samples/roermond1915.jpg',
+    title: 'Echte Nederlandse ansichtkaart (Roermond, 1915)',
+    caption: 'Handgeschreven groet in het Nederlands: “Liefste Zus... Het gaat weer... Tilburg”. (Publiek domein)'
+  },
+  lier1938: {
+    src: 'assets/real-samples/lier1938.jpg',
+    title: 'Echte handgeschreven brief (1938)',
+    caption: '“Ik kon niet vroeger schrijven...” — echt menselijk handschrift uit 1938. (Publiek domein)'
   }
-  return null;
-}
+};
 
 /**
  * Helpful Dutch writing tips per letter (zone & common mistakes like b/d, ij/y).
@@ -134,28 +151,29 @@ export function getLetterTip(char, langMode = 'nl+ua') {
  */
 export const STAGE2_ITEMS = [
   // Twee-tekenklanken & clusters
-  { text: 'ij', category: 'klank', hint: { nl: 'lange ij (ijs, fijn)', ua: 'диграф ij (як «ей», у слові ijs)', en: 'Dutch digraph ij (ijs)' }, realPhoto: { src: 'assets/real-samples/letters/ij.png', caption: 'Echt verbonden “ij” met blauwe pen (WikiKids, CC BY 3.0)' } },
-  { text: 'ei', category: 'klank', hint: { nl: 'korte ei (ei, trein)', ua: 'диграф ei (ei, trein)', en: 'digraph ei (ei, trein)' } },
-  { text: 'ui', category: 'klank', hint: { nl: 'tweeklank ui (huis, tuin)', ua: 'дифтонг ui (huis, tuin)', en: 'diphthong ui (huis)' } },
+  { text: 'ij', category: 'klank', hint: { nl: 'lange ij (ijs, zijn, onderwijs)', ua: 'диграф ij (як «ей», у слові ijs, zijn)', en: 'Dutch digraph ij (ijs, zijn)' }, realPhotoKey: 'modernBallpoint' },
+  { text: 'ei', category: 'klank', hint: { nl: 'korte ei (ei, trein, universiteit)', ua: 'диграф ei (ei, trein)', en: 'digraph ei (ei, trein)' }, realPhotoKey: 'modernBallpoint' },
+  { text: 'ui', category: 'klank', hint: { nl: 'tweeklank ui (huis, thuis, tuin)', ua: 'дифтонг ui (huis, thuis, tuin)', en: 'diphthong ui (huis, thuis)' }, realPhotoKey: 'classicCursive' },
   { text: 'eu', category: 'klank', hint: { nl: 'tweeklank eu (neus, deur)', ua: 'дифтонг eu (neus, deur)', en: 'digraph eu (neus)' } },
-  { text: 'oe', category: 'klank', hint: { nl: 'oe-klank (boek, koe)', ua: 'звук «у» (boek, koe)', en: 'digraph oe (boek)' } },
+  { text: 'oe', category: 'klank', hint: { nl: 'oe-klank (boek, goed, groeten)', ua: 'звук «у» (boek, goed, groeten)', en: 'digraph oe (boek, goed)' }, realPhotoKey: 'classicCursive' },
   { text: 'ou', category: 'klank', hint: { nl: 'ou-klank (koud, goud)', ua: 'дифтонг ou (koud, goud)', en: 'digraph ou (koud)' } },
   { text: 'au', category: 'klank', hint: { nl: 'au-klank (blauw, pauw)', ua: 'дифтонг au (blauw, pauw)', en: 'digraph au (blauw)' } },
-  { text: 'aa', category: 'klank', hint: { nl: 'lange aa (maan, gaat, kaas)', ua: 'довга aa (maan, gaat, kaas)', en: 'long vowel aa (maan, gaat)' }, realPhoto: { src: 'assets/real-samples/words/gaat.png', caption: 'Echt verbonden “aa” in het woord “gaat” (pen op papier, CC BY 3.0)' } },
-  { text: 'ee', category: 'klank', hint: { nl: 'lange ee (been, zee)', ua: 'довга ee (been, zee)', en: 'long vowel ee (been)' } },
-  { text: 'oo', category: 'klank', hint: { nl: 'lange oo (boom, roos)', ua: 'довга oo (boom, roos)', en: 'long vowel oo (boom)' } },
+  { text: 'aa', category: 'klank', hint: { nl: 'lange aa (maan, kaart, gaat)', ua: 'довга aa (maan, kaart, gaat)', en: 'long vowel aa (maan, kaart)' }, realPhotoKey: 'modernBallpoint' },
+  { text: 'ee', category: 'klank', hint: { nl: 'lange ee (been, heel, zee)', ua: 'довга ee (been, heel, zee)', en: 'long vowel ee (been, heel)' }, realPhotoKey: 'modernBallpoint' },
+  { text: 'oo', category: 'klank', hint: { nl: 'lange oo (boom, voor, roos)', ua: 'довга oo (boom, voor, roos)', en: 'long vowel oo (boom, voor)' }, realPhotoKey: 'classicCursive' },
   { text: 'uu', category: 'klank', hint: { nl: 'lange uu (vuur, muur)', ua: 'довга uu (vuur, muur)', en: 'long vowel uu (vuur)' } },
-  { text: 'ie', category: 'klank', hint: { nl: 'ie-klank (fiets, lief)', ua: 'звук «і» (fiets, lief)', en: 'digraph ie (fiets)' } },
-  { text: 'sch', category: 'klank', hint: { nl: 'sch-cluster (school, schrijven)', ua: 'буквосполучення sch (school, schrijven)', en: 'cluster sch (school)' }, realPhoto: { src: 'assets/real-samples/words/schrijven.png', caption: 'Echt verbonden “sch” en “ij” in het woord “schrijven” (CC BY 3.0)' } },
+  { text: 'ie', category: 'klank', hint: { nl: 'ie-klank (fiets, briefkaart, lief)', ua: 'звук «і» (fiets, briefkaart, lief)', en: 'digraph ie (fiets, briefkaart)' }, realPhotoKey: 'classicCursive' },
+  { text: 'sch', category: 'klank', hint: { nl: 'sch-cluster (school, schrijven)', ua: 'буквосполучення sch (school, schrijven)', en: 'cluster sch (school)' }, realPhotoKey: 'lier1938' },
   { text: 'ng', category: 'klank', hint: { nl: 'ng-klank (ring, lang)', ua: 'носовий ng (ring, lang)', en: 'cluster ng (ring)' } },
   // Korte woorden (Groep 3 stijl)
-  { text: 'ik', category: 'woord', hint: { nl: 'ik (я)', ua: 'ik — я', en: 'I' } },
+  { text: 'ik', category: 'woord', hint: { nl: 'ik (я) — zie ook “Ik” op de echte kaart', ua: 'ik — я', en: 'I' }, realPhotoKey: 'classicCursive' },
   { text: 'pen', category: 'woord', hint: { nl: 'de pen (ручка)', ua: 'pen — ручка', en: 'pen' } },
-  { text: 'gaat', category: 'woord', hint: { nl: 'het gaat (йде / справи)', ua: 'gaat — іде (як з’єднуються g-a-a-t)', en: 'goes' }, realPhoto: { src: 'assets/real-samples/words/gaat.png', caption: 'Echt geschreven woord “gaat” met blauwe pen (CC BY 3.0)' } },
+  { text: 'kaart', category: 'woord', hint: { nl: 'de kaart (карта / листівка)', ua: 'kaart — карта / листівка', en: 'card / map' }, realPhotoKey: 'modernBallpoint' },
   { text: 'maan', category: 'woord', hint: { nl: 'de maan (місяць)', ua: 'maan — місяць', en: 'moon' } },
   { text: 'roos', category: 'woord', hint: { nl: 'de roos (троянда)', ua: 'roos — троянда', en: 'rose' } },
   { text: 'vis', category: 'woord', hint: { nl: 'de vis (риба)', ua: 'vis — риба', en: 'fish' } },
-  { text: 'huis', category: 'woord', hint: { nl: 'het huis (будинок)', ua: 'huis — будинок', en: 'house' } },
+  { text: 'huis', category: 'woord', hint: { nl: 'het huis (будинок) — zie “thuis” op de kaart', ua: 'huis — будинок', en: 'house' }, realPhotoKey: 'classicCursive' },
+  { text: 'goed', category: 'woord', hint: { nl: 'goed (добре)', ua: 'goed — добре', en: 'good' }, realPhotoKey: 'classicCursive' },
   { text: 'boom', category: 'woord', hint: { nl: 'de boom (дерево)', ua: 'boom — дерево', en: 'tree' } },
   { text: 'kat', category: 'woord', hint: { nl: 'de kat (кіт)', ua: 'kat — кіт', en: 'cat' } },
   { text: 'zon', category: 'woord', hint: { nl: 'de zon (сонце)', ua: 'zon — сонце', en: 'sun' } },
@@ -163,83 +181,72 @@ export const STAGE2_ITEMS = [
   { text: 'fiets', category: 'woord', hint: { nl: 'de fiets (велосипед)', ua: 'fiets — велосипед', en: 'bicycle' } },
   { text: 'ijs', category: 'woord', hint: { nl: 'het ijs (морозиво / лід)', ua: 'ijs — морозиво / лід', en: 'ice / ice cream' } },
   { text: 'IJs', category: 'woord', hint: { nl: 'Hoofdletter IJ aan het begin!', ua: 'Велика IJ на початку слова!', en: 'Capital IJ at word start!' } },
-  { text: 'school', category: 'woord', hint: { nl: 'de school (школа)', ua: 'school — школа', en: 'school' } },
-  { text: 'schrijven', category: 'woord', hint: { nl: 'schrijven (писати)', ua: 'schrijven — писати (з’єднання всіх літер)', en: 'to write' }, realPhoto: { src: 'assets/real-samples/words/schrijven.png', caption: 'Echt geschreven woord “schrijven” met blauwe pen (CC BY 3.0)' } },
-  { text: 'artikel', category: 'woord', hint: { nl: 'het artikel (стаття)', ua: 'artikel — стаття', en: 'article' }, realPhoto: { src: 'assets/real-samples/words/artikel.png', caption: 'Echt geschreven woord “artikel” met blauwe pen (CC BY 3.0)' } },
-  { text: 'onderwerp', category: 'woord', hint: { nl: 'het onderwerp (тема)', ua: 'onderwerp — тема', en: 'subject' }, realPhoto: { src: 'assets/real-samples/words/onderwerp.png', caption: 'Echt geschreven woord “onderwerp” met blauwe pen (CC BY 3.0)' } },
+  { text: 'school', category: 'woord', hint: { nl: 'de school (школа)', ua: 'school — школа', en: 'school' }, realPhotoKey: 'roermond1915' },
+  { text: 'schrijven', category: 'woord', hint: { nl: 'schrijven (писати)', ua: 'schrijven — писати', en: 'to write' }, realPhotoKey: 'lier1938' },
   { text: 'bloem', category: 'woord', hint: { nl: 'de bloem (квітка)', ua: 'bloem — квітка', en: 'flower' } },
   { text: 'water', category: 'woord', hint: { nl: 'het water (вода)', ua: 'water — вода', en: 'water' } },
-  { text: 'lief', category: 'woord', hint: { nl: 'lief (милий / добрий)', ua: 'lief — милий / добрий', en: 'sweet / kind' } },
+  { text: 'lief', category: 'woord', hint: { nl: 'lief (милий / добрий)', ua: 'lief — милий / добрий', en: 'sweet / kind' }, realPhotoKey: 'roermond1915' },
   { text: 'café', category: 'woord', hint: { nl: 'het café (з é)', ua: 'café — кафе (з é)', en: 'café (with é)' } },
   { text: 'Nederland', category: 'woord', hint: { nl: 'Nederland (Нідерланди)', ua: 'Nederland — Нідерланди', en: 'the Netherlands' } },
 ];
 
 /**
- * Stage 3: Progressive Dutch Sentences (including real human paper photos!)
+ * Stage 3: Progressive Dutch Sentences (paired with 100% real human pen-on-paper photos)
  */
 export const STAGE3_ITEMS = [
   {
     text: 'Ik schrijf met een pen.',
     hint: { nl: 'Korte basiszin om te beginnen', ua: 'Я пишу ручкою.', en: 'I write with a pen.' },
-    realPhoto: null
+    realPhotoKey: 'modernBallpoint'
   },
   {
-    text: 'Dit artikel op WikiKids gaat over het onderwerp schrijven.',
-    hint: { nl: 'Echt geschreven Nederlands schoolschrift (foto hieronder!)', ua: 'Справжній рукописний приклад нідерландського шкільного письма (фото нижче!).', en: 'Real handwritten Dutch school cursive (photo below!)' },
-    realPhoto: {
-      src: 'assets/real-samples/sentence_wikikids.png',
-      caption: 'Echt handschrift met blauwe pen op Nederlands schrijfpapier (WikiKids, CC BY 3.0)'
-    }
+    text: 'Ik zeg u dank voor de briefkaart.',
+    hint: { nl: 'Echte zin van de handgeschreven briefkaart (foto hiernaast!)', ua: 'Справжнє речення з рукописної листівки (фото поруч!).', en: 'Real sentence from the handwritten postcard!' },
+    realPhotoKey: 'classicCursive'
   },
   {
     text: 'De kat slaapt op de mat.',
     hint: { nl: 'Eenvoudige zin met korte klinkers', ua: 'Кіт спить на килимку.', en: 'The cat sleeps on the mat.' },
-    realPhoto: null
+    realPhotoKey: 'modernBallpoint'
   },
   {
     text: 'De zon schijnt op het huis.',
     hint: { nl: 'Oefen sch, ij en ui samen!', ua: 'Сонце світить на будинок. (Тренуємо sch, ij, ui!)', en: 'The sun shines on the house.' },
-    realPhoto: null
+    realPhotoKey: 'classicCursive'
   },
   {
     text: 'Ik drink melk en eet kaas.',
     hint: { nl: 'Met dubbele aa', ua: 'Я п’ю молоко і їм сир.', en: 'I drink milk and eat cheese.' },
-    realPhoto: null
+    realPhotoKey: 'modernBallpoint'
   },
   {
     text: 'Wij wonen in Nederland.',
     hint: { nl: 'Let op de hoofdletters W en N', ua: 'Ми живемо в Нідерландах.', en: 'We live in the Netherlands.' },
-    realPhoto: null
+    realPhotoKey: 'modernBallpoint'
   },
   {
     text: 'Ik fiets elke dag naar school.',
     hint: { nl: 'Met ie en sch', ua: 'Я щодня їжджу до школи на велосипеді.', en: 'I cycle to school every day.' },
-    realPhoto: null
+    realPhotoKey: 'roermond1915'
   },
   {
     text: 'Het ijs is koud en lekker.',
     hint: { nl: 'Oefen ij en ou', ua: 'Морозиво холодне і смачне.', en: 'The ice cream is cold and tasty.' },
-    realPhoto: null
+    realPhotoKey: 'modernBallpoint'
   },
   {
     text: 'Groeten uit Wassenaar!',
-    hint: { nl: 'Echte Nederlandse ansichtkaart (1936) in de galerij', ua: 'Приклад зі справжньої нідерландської листівки (Wassenaar, 1936).', en: 'Inspired by a real 1936 Dutch postcard from Wassenaar.' },
-    realPhoto: {
-      src: 'assets/real-samples/krabbendijke.jpg',
-      caption: 'Echte Nederlandse ansichtkaart (1936, Publiek domein) — "fam. Kloprogge, Wassenaar"'
-    }
+    hint: { nl: 'Echte Nederlandse ansichtkaart (1936)', ua: 'Приклад зі справжньої нідерландської листівки (Wassenaar, 1936).', en: 'Real 1936 Dutch postcard from Wassenaar.' },
+    realPhotoKey: 'wassenaar1936'
   },
   {
     text: 'Ik kon niet vroeger schrijven.',
     hint: { nl: 'Zin uit een echte handgeschreven brief (1938)', ua: 'Речення зі справжнього рукописного листа 1938 року.', en: 'Sentence from a real 1938 handwritten Dutch letter.' },
-    realPhoto: {
-      src: 'assets/real-samples/lier1938.jpg',
-      caption: 'Echte handgeschreven brief uit 1938 (Lier, Publiek domein)'
-    }
+    realPhotoKey: 'lier1938'
   },
   {
     text: 'Ik hou van tekenen en schrijven.',
     hint: { nl: 'Vloeiende oefenzin', ua: 'Я люблю малювати і писати.', en: 'I love drawing and writing.' },
-    realPhoto: null
+    realPhotoKey: 'modernBallpoint'
   }
 ];

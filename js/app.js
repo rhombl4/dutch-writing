@@ -4,8 +4,8 @@ import {
   DUTCH_ACCENTS,
   STAGE2_ITEMS,
   STAGE3_ITEMS,
+  REAL_PAPER_SAMPLES,
   validateDutchText,
-  getSchoolschriftCrop,
   getLetterTip
 } from './alphabet.js';
 import { HumanSampleStore } from './human-samples.js';
@@ -456,26 +456,11 @@ class DutchWritingApp {
     const img = document.getElementById('paperPhotoImg');
     const cap = document.getElementById('paperPhotoCaption');
 
-    if (this.state.stage === 'letters') {
-      const crop = getSchoolschriftCrop(item.text);
-      if (crop) {
-        title.textContent = 'Echt Nederlands schoolschrift (pen op papier)';
-        img.src = crop;
-        cap.textContent = 'Geschreven met echte pen op Nederlands 4-lijnenpapier (WikiKids, CC BY 3.0).';
-        return;
-      }
-    }
-
-    if ((this.state.stage === 'combine' || this.state.stage === 'sentences') && item.realPhoto) {
-      title.textContent = 'Echt handgeschreven Nederlands voorbeeld';
-      img.src = item.realPhoto.src;
-      cap.textContent = item.realPhoto.caption;
-      return;
-    }
-
-    title.textContent = 'Echt verbonden schrift (voorbeeld met blauwe pen)';
-    img.src = 'assets/real-samples/sentence_wikikids.png';
-    cap.textContent = 'Kijk hoe echte mensen letters aan elkaar schrijven op 4-lijnenpapier.';
+    const key = item.realPhotoKey || (this.state.stage === 'letters' ? 'modernBallpoint' : 'classicCursive');
+    const photo = REAL_PAPER_SAMPLES[key] || REAL_PAPER_SAMPLES.modernBallpoint;
+    title.textContent = photo.title;
+    img.src = photo.src;
+    cap.textContent = photo.caption;
   }
 
   _goNextItem() {
