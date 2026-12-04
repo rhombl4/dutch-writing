@@ -1,4 +1,4 @@
-const CACHE_NAME = 'schrijfmaatje-nl-v2';
+const CACHE_NAME = 'schrijfmaatje-nl-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -16,7 +16,11 @@ const CORE_ASSETS = [
   './assets/real-samples/sentence_wikikids.png',
   './assets/real-samples/schoonschrift.jpg',
   './assets/real-samples/krabbendijke.jpg',
-  './assets/real-samples/lier1938.jpg'
+  './assets/real-samples/lier1938.jpg',
+  './assets/real-samples/words/gaat.png',
+  './assets/real-samples/words/schrijven.png',
+  './assets/real-samples/words/onderwerp.png',
+  './assets/real-samples/words/artikel.png'
 ];
 
 self.addEventListener('install', (event) => {

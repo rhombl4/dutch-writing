@@ -27,6 +27,7 @@ const I18N = {
     recordParent: 'Eigen voorbeeld',
     realHuman: 'Echte mensen (geen computerlettertype)',
     playExample: 'Speel beweging af',
+    connected: 'Verbonden',
     speed: 'Langzaam',
     dots: 'Startpunten',
     slant: 'Schuin',
@@ -48,6 +49,7 @@ const I18N = {
     recordParent: 'Eigen voorbeeld · Свій зразок',
     realHuman: 'Echte mensen · Живий почерк людей',
     playExample: 'Speel af · Показати рух',
+    connected: 'Verbonden · З’єднано',
     speed: 'Langzaam · Повільно',
     dots: 'Startpunten · Старт',
     slant: 'Schuin · Нахил',
@@ -69,6 +71,7 @@ const I18N = {
     recordParent: 'Eigen voorbeeld · Record yours',
     realHuman: 'Echte mensen · Real people (not a font)',
     playExample: 'Play stroke order',
+    connected: 'Connected',
     speed: 'Slow',
     dots: 'Start dots',
     slant: 'Slant',
@@ -89,7 +92,8 @@ class DutchWritingApp {
       letterFilter: 'lower', // 'lower' | 'upper' | 'accents'
       combineFilter: 'all', // 'all' | 'klank' | 'woord'
       selectedIndex: 0,
-      writerId: 'w1',
+      writerId: 'w2',
+      connected: true,
       slowSpeed: false,
       showDots: true,
       showSlant: false
@@ -191,6 +195,7 @@ class DutchWritingApp {
     document.getElementById('lblRecordParent').textContent = this._t('recordParent');
     document.getElementById('lblRealHuman').textContent = this._t('realHuman');
     document.getElementById('lblPlayExample').textContent = this._t('playExample');
+    document.getElementById('lblConnected').textContent = this._t('connected');
     document.getElementById('lblSpeed').textContent = this._t('speed');
     document.getElementById('lblDots').textContent = this._t('dots');
     document.getElementById('lblSlant').textContent = this._t('slant');
@@ -400,12 +405,14 @@ class DutchWritingApp {
 
     const hasParent = this.store.hasParentSample(text);
     if (this.state.writerId === 'parent' && !hasParent) {
-      this.state.writerId = 'w1';
+      this.state.writerId = 'w2';
     }
 
     this._renderWriterPills(text);
 
-    const sample = this.store.getSampleForText(text, this.state.writerId);
+    const sample = this.store.getSampleForText(text, this.state.writerId, {
+      connected: this.state.connected
+    });
     document.getElementById('activeWriterLabel').textContent = sample ? sample.writerLabel : '';
 
     this.previewCanvas.setGuideSample(sample);
@@ -459,7 +466,7 @@ class DutchWritingApp {
       }
     }
 
-    if (this.state.stage === 'sentences' && item.realPhoto) {
+    if ((this.state.stage === 'combine' || this.state.stage === 'sentences') && item.realPhoto) {
       title.textContent = 'Echt handgeschreven Nederlands voorbeeld';
       img.src = item.realPhoto.src;
       cap.textContent = item.realPhoto.caption;
@@ -556,6 +563,14 @@ class DutchWritingApp {
     // Play real human pen animation
     document.getElementById('btnPlayPreview').onclick = () => {
       this.previewCanvas.playSampleAnimation(null, this.state.slowSpeed ? 2.1 : 1);
+    };
+
+    // Connected vs separated toggle
+    const btnConn = document.getElementById('btnToggleConnected');
+    btnConn.onclick = () => {
+      this.state.connected = !this.state.connected;
+      btnConn.classList.toggle('active', this.state.connected);
+      this._renderActiveItem();
     };
 
     // Speed toggle
