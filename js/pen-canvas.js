@@ -266,14 +266,15 @@ export class PenCanvas {
   /**
    * Plays an animated pen demonstration of the real human guide strokes.
    */
-  playSampleAnimation(onDone) {
+  playSampleAnimation(onDone, speedMultiplier = 1) {
     const proj = this.getProjectedGuideStrokes();
     if (!proj.length) return;
     this.stopAnimation();
     this.animating = true;
 
     const totalPoints = proj.reduce((acc, st) => acc + st.length, 0);
-    const durationMs = Math.min(5500, Math.max(1100, totalPoints * 16));
+    const baseMs = Math.min(5500, Math.max(1100, totalPoints * 16));
+    const durationMs = baseMs * speedMultiplier;
     const startTime = performance.now();
 
     const step = (now) => {

@@ -20,11 +20,14 @@
         <span class="brand-badge" aria-hidden="true">✒️</span>
         <div>
           <h1 class="brand-title">SchrijfMaatje <span class="nl-pill">NL</span></h1>
-          <p class="brand-sub" id="brandSub">Oefen echt Nederlands schrijven</p>
+          <p class="brand-sub" id="brandSub">Voorbeelden om met een echte pen op papier te oefenen</p>
         </div>
       </div>
 
       <div class="topbar-actions">
+        <div class="progress-pill" id="progressSummary" title="Geoefende oefeningen op papier">
+          ⭐ <span id="progressCount">0</span>
+        </div>
         <div class="lang-switch" role="group" aria-label="Hulptaal">
           <button type="button" class="lang-btn" data-lang="nl">NL</button>
           <button type="button" class="lang-btn active" data-lang="nl+ua">NL+UA</button>
@@ -36,7 +39,7 @@
       </div>
     </header>
 
-    <!-- 3 Progressive Stages + Notebook -->
+    <!-- 3 Progressive Stages -->
     <nav class="stage-tabs" role="tablist" aria-label="Oefenniveaus">
       <button type="button" class="stage-tab active" data-stage="letters" role="tab" aria-selected="true">
         <span class="tab-num">1</span>
@@ -59,16 +62,9 @@
           <small class="tab-hint" data-i18n="tabSentencesSub">Речення</small>
         </span>
       </button>
-      <button type="button" class="stage-tab" data-stage="notebook" role="tab" aria-selected="false">
-        <span class="tab-num">📓</span>
-        <span class="tab-text">
-          <strong id="tabNotebook">Schrijfboek</strong>
-          <small class="tab-hint" id="notebookCountBadge">0</small>
-        </span>
-      </button>
     </nav>
 
-    <!-- Practice View (Stages 1-3) -->
+    <!-- Practice View -->
     <main id="practiceView" class="practice-view">
       <!-- Filter & Item Picker -->
       <section class="picker-bar">
@@ -80,25 +76,27 @@
         </div>
       </section>
 
-      <div class="workspace-grid">
-        <!-- Real Human Handwriting Reference Panel -->
-        <aside class="card example-card">
+      <div class="companion-grid">
+        <!-- Main Interactive Real-Human Handwriting Guide -->
+        <section class="card guide-card">
           <div class="example-header">
             <div class="target-display">
-              <span class="target-label" id="targetStageLabel">Letter</span>
+              <span class="target-label" id="targetStageLabel">Losse letter (Nederlands)</span>
               <div class="target-text-row">
                 <span class="target-big" id="targetDisplay">a</span>
                 <button type="button" class="btn-circle" id="btnSpeak" title="Luister in het Nederlands">🔊</button>
               </div>
             </div>
-            <button type="button" class="btn-soft btn-sm" id="btnRecordParent">
-              ✍️ <span id="lblRecordParent">Eigen voorbeeld</span>
-            </button>
+            <div class="header-right-btns">
+              <button type="button" class="btn-soft btn-sm" id="btnRecordParent">
+                ✍️ <span id="lblRecordParent">Eigen voorbeeld</span>
+              </button>
+            </div>
           </div>
 
           <p class="tip-box" id="tipBox"></p>
 
-          <!-- Real Human Pen Strokes Preview -->
+          <!-- Real Human Pen Strokes Viewer (Large & Clear for Paper Practice) -->
           <div class="real-human-box">
             <div class="real-box-head">
               <span class="real-badge">👤 <span id="lblRealHuman">Echte mensen (geen computerlettertype)</span></span>
@@ -109,95 +107,63 @@
 
             <div class="preview-canvas-wrap">
               <canvas id="previewCanvas" class="preview-canvas" aria-label="Voorbeeld van echt handschrift"></canvas>
-              <button type="button" class="btn-play-float" id="btnPlayPreview" title="Speel echte penbeweging af">
-                ▶ <span id="lblPlayExample">Speel af</span>
-              </button>
+            </div>
+
+            <div class="guide-controls">
+              <div class="toggle-group">
+                <button type="button" class="btn-primary" id="btnPlayPreview">
+                  ▶ <span id="lblPlayExample">Speel beweging af</span>
+                </button>
+                <button type="button" class="chip-toggle" id="btnToggleSpeed">
+                  🐢 <span id="lblSpeed">Langzaam</span>
+                </button>
+                <button type="button" class="chip-toggle active" id="btnToggleDots">
+                  🟢 <span id="lblDots">Startpunten</span>
+                </button>
+                <button type="button" class="chip-toggle" id="btnToggleSlant" title="Schuine hulplijnen">
+                  ╱ <span id="lblSlant">Schuin</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- Authentic Pen-on-Paper Photo Specimen (Stage 1 letter card or Stage 3 real sentence/postcard) -->
-          <div class="paper-photo-box" id="paperPhotoBox">
-            <div class="real-box-head">
-              <span class="real-badge">📷 <span id="paperPhotoTitle">Echt Nederlands schoolschrift (pen op papier)</span></span>
-            </div>
-            <div class="paper-photo-frame">
-              <img id="paperPhotoImg" alt="Echt Nederlands handschrift op papier" />
-            </div>
-            <p class="paper-photo-caption" id="paperPhotoCaption"></p>
-          </div>
-        </aside>
-
-        <!-- Interactive 4-Line Pen Sheet -->
-        <section class="card sheet-card">
-          <div class="sheet-top-controls">
-            <div class="toggle-group">
-              <button type="button" class="chip-toggle active" id="btnToggleGhost">
-                👁 <span id="lblGhost">Overtekenen</span>
+          <!-- Paper Practice Action Footer -->
+          <div class="paper-practice-bar">
+            <p class="paper-prompt" id="paperPrompt">
+              ✍️ Schrijf dit nu met je echte pen op papier.
+            </p>
+            <div class="paper-action-btns">
+              <button type="button" class="btn-done" id="btnMarkDone">
+                ✓ <span id="lblMarkDone">Op papier geoefend</span>
               </button>
-              <button type="button" class="chip-toggle" id="btnToggleDots">
-                🟢 <span id="lblDots">Startpunten</span>
+              <button type="button" class="btn-accent" id="btnGoNext">
+                <span id="lblNext">Volgende</span> ▶
               </button>
-              <button type="button" class="chip-toggle" id="btnToggleStylus">
-                ✏️ <span id="lblStylus">Alleen stylus</span>
-              </button>
-              <button type="button" class="chip-toggle" id="btnPlayOnSheet">
-                ▶ <span id="lblPlaySheet">Toon beweging</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="canvas-stage" id="canvasStage">
-            <canvas id="writeCanvas" class="write-canvas" aria-label="Schrijfblad om met pen of vinger te oefenen"></canvas>
-            <div class="feedback-toast" id="feedbackToast" hidden></div>
-          </div>
-
-          <!-- Pen & Paper Toolbar -->
-          <div class="sheet-toolbar">
-            <div class="tool-group" aria-label="Penkleur">
-              <button type="button" class="swatch active" data-color="#1e3a8a" style="--swatch:#1e3a8a" title="Koningsblauw"></button>
-              <button type="button" class="swatch" data-color="#0f172a" style="--swatch:#0f172a" title="Inktzwart"></button>
-              <button type="button" class="swatch" data-color="#475569" style="--swatch:#475569" title="Potlood"></button>
-              <button type="button" class="swatch" data-color="#15803d" style="--swatch:#15803d" title="Groen"></button>
-              <button type="button" class="swatch" data-color="#7e22ce" style="--swatch:#7e22ce" title="Paars"></button>
-              <button type="button" class="swatch" data-color="#be123c" style="--swatch:#be123c" title="Rood"></button>
-            </div>
-
-            <div class="tool-group" aria-label="Pendikte">
-              <button type="button" class="size-btn" data-size="3" title="Fijn"><span class="dot d-sm"></span></button>
-              <button type="button" class="size-btn active" data-size="5.5" title="Normaal"><span class="dot d-md"></span></button>
-              <button type="button" class="size-btn" data-size="8.5" title="Dik"><span class="dot d-lg"></span></button>
-            </div>
-
-            <div class="tool-group" aria-label="Lijntjes">
-              <button type="button" class="rule-btn active" data-rule="4-lines">4-lijnen</button>
-              <button type="button" class="rule-btn" data-rule="2-lines">2-lijnen</button>
-              <button type="button" class="rule-btn" data-rule="blank">Blanco</button>
-              <button type="button" class="rule-btn" id="btnToggleSlant" title="Schuine hulplijnen">╱</button>
-            </div>
-
-            <div class="action-group">
-              <button type="button" class="btn-tool" id="btnUndo">↩ <span id="lblUndo">Stap terug</span></button>
-              <button type="button" class="btn-tool" id="btnClear">🗑 <span id="lblClear">Wissen</span></button>
-              <button type="button" class="btn-tool" id="btnReplayOwn">🔁 <span id="lblReplayOwn">Mijn schrift</span></button>
-              <button type="button" class="btn-primary" id="btnCheck">✓ <span id="lblCheck">Check</span></button>
-              <button type="button" class="btn-accent" id="btnSavePage">⭐ <span id="lblSave">Bewaar</span></button>
             </div>
           </div>
         </section>
+
+        <!-- Authentic Pen-on-Paper Photo Reference -->
+        <aside class="card photo-card">
+          <div class="real-box-head">
+            <span class="real-badge">📷 <span id="paperPhotoTitle">Echt Nederlands schoolschrift (pen op papier)</span></span>
+          </div>
+          <div class="paper-photo-frame">
+            <img id="paperPhotoImg" alt="Echt Nederlands handschrift op papier" />
+          </div>
+          <p class="paper-photo-caption" id="paperPhotoCaption"></p>
+
+          <div class="ruling-legend">
+            <span class="legend-title" id="lblLegendTitle">4-lijnen op papier:</span>
+            <div class="legend-items">
+              <span><strong>Bovenlijn</strong> — b, d, f, h, k, l, t &amp; A–Z</span>
+              <span><strong>Rompzone</strong> — a, c, e, i, m, n, o, r, s, u, v, w, x, z</span>
+              <span><strong>Onderlijn</strong> — f, g, j, p, q, y, ij</span>
+            </div>
+          </div>
+        </aside>
       </div>
     </main>
-
-    <!-- Notebook View (Saved Practice Pages) -->
-    <section id="notebookView" class="notebook-view" hidden>
-      <div class="notebook-head">
-        <div>
-          <h2 id="lblNotebookTitle">Mijn Schrijfboek</h2>
-          <p id="lblNotebookSub">Alle bewaarde oefenbladen staan hier opgeslagen op dit apparaat.</p>
-        </div>
-        <button type="button" class="btn-outline btn-sm" id="btnClearNotebook">Alles wissen</button>
-      </div>
-      <div id="notebookGrid" class="notebook-grid"></div>
-    </section>
   </div>
 
   <!-- Custom Dutch Word/Sentence Modal -->
@@ -224,9 +190,9 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h3 id="parentModalTitle">Eigen voorbeeld schrijven (Echt handschrift)</h3>
+          <h3 id="parentModalTitle">Eigen voorbeeld schrijven (voor ouders)</h3>
           <p class="modal-desc" id="parentModalDesc">
-            Schrijf hieronder met een pen of vinger voor: <strong id="parentTargetWord"></strong>
+            Schrijf hieronder één keer een echt voorbeeld voor: <strong id="parentTargetWord"></strong>
           </p>
         </div>
         <button type="button" class="btn-close" data-close="parentDialog">✕</button>
@@ -290,7 +256,7 @@
         </article>
         <article class="gallery-item">
           <h4>5. Echte penbewegingen (UJIpenchars2, CC BY 4.0)</h4>
-          <p>Elke interactieve voorbeeldberekening komt rechtstreeks uit digitale penopnames van echte schrijvers — nooit gegenereerd door een font.</p>
+          <p>Elke interactieve animatie komt rechtstreeks uit digitale penopnames van echte schrijvers — nooit gegenereerd door een font.</p>
         </article>
       </div>
     </div>
