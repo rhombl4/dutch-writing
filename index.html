@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#ea580c" />
-  <title>SchrijfMaatje NL — Echt Nederlands Handschrift</title>
+  <title>SchrijfMaatje NL — Nederlands Schoolschrift</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
@@ -20,7 +20,7 @@
         <span class="brand-badge" aria-hidden="true">✒️</span>
         <div>
           <h1 class="brand-title">SchrijfMaatje <span class="nl-pill">NL</span></h1>
-          <p class="brand-sub" id="brandSub">Voorbeelden om met een echte pen op papier te oefenen</p>
+          <p class="brand-sub" id="brandSub">Nederlands schoolschrift om met een echte pen op papier te oefenen</p>
         </div>
       </div>
 
@@ -77,7 +77,7 @@
       </section>
 
       <div class="companion-grid">
-        <!-- Main Interactive Real-Human Handwriting Guide -->
+        <!-- Main Dutch School Handwriting Model -->
         <section class="card guide-card">
           <div class="example-header">
             <div class="target-display">
@@ -96,37 +96,35 @@
 
           <p class="tip-box" id="tipBox"></p>
 
-          <!-- Real Human Pen Strokes Viewer (Large & Clear for Paper Practice) -->
+          <!-- Official Dutch School Script Display -->
           <div class="real-human-box">
             <div class="real-box-head">
-              <span class="real-badge">👤 <span id="lblRealHuman">Echte mensen (geen computerlettertype)</span></span>
-              <span class="writer-tag" id="activeWriterLabel">Schrijver 1</span>
+              <span class="real-badge">🏫 <span id="lblSchoolModel">Nederlands schoolschrift (Pennenstreken / SchoolschriftLG)</span></span>
+              <span class="writer-tag" id="activeStyleLabel">Verbonden schrift</span>
             </div>
 
-            <div class="writer-pills" id="writerPills"></div>
+            <div class="writer-pills" id="stylePills"></div>
 
-            <div class="preview-canvas-wrap">
-              <canvas id="previewCanvas" class="preview-canvas" aria-label="Voorbeeld van echt handschrift"></canvas>
+            <!-- SVG 4-Line School Paper -->
+            <div class="school-paper-wrap" id="schoolPaperWrap">
+              <svg id="schoolPaperSvg" class="school-paper-svg" role="img" aria-label="Nederlands schoolschrift voorbeeld"></svg>
+            </div>
+
+            <!-- Optional Parent Recording Canvas (shown only when 'Thuis' is active) -->
+            <div class="school-paper-wrap" id="parentPreviewWrap" hidden>
+              <canvas id="previewCanvas" class="preview-canvas" aria-label="Eigen opgenomen voorbeeld"></canvas>
             </div>
 
             <div class="guide-controls">
               <div class="toggle-group">
-                <button type="button" class="btn-primary" id="btnPlayPreview">
+                <button type="button" class="btn-primary" id="btnPlayParent" hidden>
                   ▶ <span id="lblPlayExample">Speel beweging af</span>
                 </button>
-                <button type="button" class="chip-toggle active" id="btnToggleConnected">
-                  🔗 <span id="lblConnected">Verbonden</span>
-                </button>
-                <button type="button" class="chip-toggle" id="btnToggleSpeed">
-                  🐢 <span id="lblSpeed">Langzaam</span>
-                </button>
-                <button type="button" class="chip-toggle active" id="btnToggleDots">
-                  🟢 <span id="lblDots">Startpunten</span>
-                </button>
                 <button type="button" class="chip-toggle" id="btnToggleSlant" title="Schuine hulplijnen">
-                  ╱ <span id="lblSlant">Schuin</span>
+                  ╱ <span id="lblSlant">Schuine lijntjes</span>
                 </button>
               </div>
+              <span class="font-credit">SchoolschriftLG &amp; Loblosch · syboor.eu</span>
             </div>
           </div>
 
@@ -146,10 +144,10 @@
           </div>
         </section>
 
-        <!-- Authentic Pen-on-Paper Photo Reference -->
+        <!-- Authentic Real Human Pen-on-Paper Photo Reference -->
         <aside class="card photo-card">
           <div class="real-box-head">
-            <span class="real-badge">📷 <span id="paperPhotoTitle">Echt Nederlands schoolschrift (pen op papier)</span></span>
+            <span class="real-badge">📷 <span id="paperPhotoTitle">Echt handschrift van echte mensen</span></span>
           </div>
           <div class="paper-photo-frame">
             <img id="paperPhotoImg" alt="Echt Nederlands handschrift op papier" />
@@ -230,7 +228,7 @@
         <div>
           <h3 id="galleryTitle">Echte Nederlandse handschriften</h3>
           <p class="modal-desc" id="galleryDesc">
-            Authentieke voorbeelden van hoe echte mensen in Nederland en Vlaanderen schrijven (geen gegenereerde lettertypes).
+            Authentieke voorbeelden van hoe echte mensen in Nederland en Vlaanderen schrijven.
           </p>
         </div>
         <button type="button" class="btn-close" data-close="galleryDialog">✕</button>
@@ -266,10 +264,6 @@
           <h4>6. Handgeschreven bladzijde (Amoëne van Haersolte, 1948)</h4>
           <p>Authentiek Nederlands handschrift met vulpen op papier (Publiek domein).</p>
           <img src="assets/real-samples/haersolte1948.jpg" alt="Handgeschreven notitie 1948" loading="lazy" />
-        </article>
-        <article class="gallery-item">
-          <h4>7. Echte penbewegingen (UJIpenchars2, CC BY 4.0)</h4>
-          <p>Elke interactieve animatie komt rechtstreeks uit digitale penopnames van echte schrijvers — nooit gegenereerd door een computerlettertype.</p>
         </article>
       </div>
     </div>

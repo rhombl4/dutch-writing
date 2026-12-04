@@ -16,7 +16,7 @@ const PROGRESS_KEY = 'schrijfmaatje_progress_v1';
 
 const I18N = {
   nl: {
-    brandSub: 'Voorbeelden om met een echte pen op papier te oefenen',
+    brandSub: 'Nederlands schoolschrift om met een echte pen op papier te oefenen',
     tabLetters: 'Losse letters',
     tabLettersSub: 'Kleine, hoofdletters & ij',
     tabCombine: 'Combineren',
@@ -25,12 +25,9 @@ const I18N = {
     tabSentencesSub: 'Korte en langere zinnen',
     gallery: 'Echte bladen',
     recordParent: 'Eigen voorbeeld',
-    realHuman: 'Echte mensen (geen computerlettertype)',
+    schoolModel: 'Nederlands schoolschrift (SchoolschriftLG / Pennenstreken)',
     playExample: 'Speel beweging af',
-    connected: 'Verbonden',
-    speed: 'Langzaam',
-    dots: 'Startpunten',
-    slant: 'Schuin',
+    slant: 'Schuine lijntjes',
     paperPrompt: '✍️ Schrijf dit nu met je echte pen op papier.',
     markDone: 'Op papier geoefend',
     markedDone: 'Geoefend op papier!',
@@ -38,7 +35,7 @@ const I18N = {
     legendTitle: '4-lijnen op papier:'
   },
   'nl+ua': {
-    brandSub: 'Приклади реального письма для тренування ручкою на папері',
+    brandSub: 'Офіційний нідерландський шкільний шрифт для тренування ручкою на папері',
     tabLetters: 'Losse letters',
     tabLettersSub: 'Окремі літери',
     tabCombine: 'Combineren',
@@ -47,11 +44,8 @@ const I18N = {
     tabSentencesSub: 'Речення',
     gallery: 'Echte bladen · Зразки',
     recordParent: 'Eigen voorbeeld · Свій зразок',
-    realHuman: 'Echte mensen · Живий почерк людей',
+    schoolModel: 'Нідерландський шкільний шрифт (SchoolschriftLG / Pennenstreken)',
     playExample: 'Speel af · Показати рух',
-    connected: 'Verbonden · З’єднано',
-    speed: 'Langzaam · Повільно',
-    dots: 'Startpunten · Старт',
     slant: 'Schuin · Нахил',
     paperPrompt: '✍️ Напиши це справжньою ручкою на папері.',
     markDone: 'Op papier geoefend · Готово',
@@ -60,7 +54,7 @@ const I18N = {
     legendTitle: '4-лінійка на папері:'
   },
   'nl+en': {
-    brandSub: 'Real human handwriting guide for practicing with a real pen on paper',
+    brandSub: 'Official Dutch school handwriting for practicing with a real pen on paper',
     tabLetters: 'Losse letters',
     tabLettersSub: 'Separate letters',
     tabCombine: 'Combineren',
@@ -69,18 +63,20 @@ const I18N = {
     tabSentencesSub: 'Sentences',
     gallery: 'Echte bladen · Real samples',
     recordParent: 'Eigen voorbeeld · Record yours',
-    realHuman: 'Echte mensen · Real people (not a font)',
+    schoolModel: 'Dutch school script (SchoolschriftLG / Pennenstreken)',
     playExample: 'Play stroke order',
-    connected: 'Connected',
-    speed: 'Slow',
-    dots: 'Start dots',
-    slant: 'Slant',
+    slant: 'Slant guides',
     paperPrompt: '✍️ Now write this with your real pen on paper.',
     markDone: 'Practiced on paper',
     markedDone: 'Practiced!',
     next: 'Next',
     legendTitle: '4-line paper guide:'
   }
+};
+
+const FONT_METRICS = {
+  cursive: { family: 'SchoolschriftLG', className: 'school-text-cursive', capH: 0.679, xH: 0.333, desc: 0.334, label: 'Verbonden schrift (SchoolschriftLG)' },
+  block: { family: 'LobloschPennenstreken', className: 'school-text-block', capH: 0.642, xH: 0.428, desc: 0.360, label: 'Blokschrift (Pennenstreken)' }
 };
 
 class DutchWritingApp {
@@ -92,10 +88,7 @@ class DutchWritingApp {
       letterFilter: 'lower', // 'lower' | 'upper' | 'accents'
       combineFilter: 'all', // 'all' | 'klank' | 'woord'
       selectedIndex: 0,
-      writerId: 'w2',
-      connected: true,
-      slowSpeed: false,
-      showDots: true,
+      styleMode: 'cursive', // 'cursive' | 'block' | 'parent'
       showSlant: false
     };
 
@@ -124,10 +117,9 @@ class DutchWritingApp {
   }
 
   async _init() {
-    try {
-      await this.store.init();
-    } catch (e) {
-      console.error(e);
+    await this.store.init();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => this._renderSchoolSvg());
     }
     this._applyLanguage();
     this._renderProgressCount();
@@ -193,11 +185,8 @@ class DutchWritingApp {
     document.querySelector('[data-i18n="tabSentencesSub"]').textContent = this._t('tabSentencesSub');
     document.getElementById('lblGallery').textContent = this._t('gallery');
     document.getElementById('lblRecordParent').textContent = this._t('recordParent');
-    document.getElementById('lblRealHuman').textContent = this._t('realHuman');
+    document.getElementById('lblSchoolModel').textContent = this._t('schoolModel');
     document.getElementById('lblPlayExample').textContent = this._t('playExample');
-    document.getElementById('lblConnected').textContent = this._t('connected');
-    document.getElementById('lblSpeed').textContent = this._t('speed');
-    document.getElementById('lblDots').textContent = this._t('dots');
     document.getElementById('lblSlant').textContent = this._t('slant');
     document.getElementById('paperPrompt').textContent = this._t('paperPrompt');
     document.getElementById('lblNext').textContent = this._t('next');
@@ -243,7 +232,6 @@ class DutchWritingApp {
     this._renderFilters();
     this._renderItemsStrip();
     this._renderActiveItem();
-    this.previewCanvas.resize();
   }
 
   _renderFilters() {
@@ -404,50 +392,185 @@ class DutchWritingApp {
     }
 
     const hasParent = this.store.hasParentSample(text);
-    if (this.state.writerId === 'parent' && !hasParent) {
-      this.state.writerId = 'w2';
+    if (this.state.styleMode === 'parent' && !hasParent) {
+      this.state.styleMode = 'cursive';
     }
 
-    this._renderWriterPills(text);
+    this._renderStylePills(text);
 
-    const sample = this.store.getSampleForText(text, this.state.writerId, {
-      connected: this.state.connected
-    });
-    document.getElementById('activeWriterLabel').textContent = sample ? sample.writerLabel : '';
+    const isParent = this.state.styleMode === 'parent' && hasParent;
+    document.getElementById('schoolPaperWrap').hidden = isParent;
+    document.getElementById('parentPreviewWrap').hidden = !isParent;
+    document.getElementById('btnPlayParent').hidden = !isParent;
 
-    this.previewCanvas.setGuideSample(sample);
+    if (isParent) {
+      const sample = this.store.getParentSample(text);
+      document.getElementById('activeStyleLabel').textContent = sample.writerLabel;
+      this.previewCanvas.setShowSlant(this.state.showSlant);
+      this.previewCanvas.setGuideSample(sample);
+      this.previewCanvas.resize();
+    } else {
+      const meta = FONT_METRICS[this.state.styleMode] || FONT_METRICS.cursive;
+      document.getElementById('activeStyleLabel').textContent = meta.label;
+      this._renderSchoolSvg();
+    }
+
     this._renderPaperPhoto(item);
     this._updateDoneButton();
   }
 
-  _renderWriterPills(text) {
-    const wrap = document.getElementById('writerPills');
+  _renderStylePills(text) {
+    const wrap = document.getElementById('stylePills');
     wrap.innerHTML = '';
+
+    const styles = [
+      { id: 'cursive', label: '✒️ Verbonden schrift' },
+      { id: 'block', label: '🔤 Blokschrift' }
+    ];
+    styles.forEach(s => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'writer-pill' + (this.state.styleMode === s.id ? ' active' : '');
+      btn.textContent = s.label;
+      btn.onclick = () => {
+        this.state.styleMode = s.id;
+        this._renderActiveItem();
+      };
+      wrap.appendChild(btn);
+    });
 
     if (this.store.hasParentSample(text)) {
       const pBtn = document.createElement('button');
       pBtn.type = 'button';
-      pBtn.className = 'writer-pill parent-pill' + (this.state.writerId === 'parent' ? ' active' : '');
-      pBtn.textContent = '🏠 Thuis';
+      pBtn.className = 'writer-pill parent-pill' + (this.state.styleMode === 'parent' ? ' active' : '');
+      pBtn.textContent = '🏠 Eigen voorbeeld';
       pBtn.onclick = () => {
-        this.state.writerId = 'parent';
+        this.state.styleMode = 'parent';
         this._renderActiveItem();
       };
       wrap.appendChild(pBtn);
     }
+  }
 
-    const writers = this.store.getWriters();
-    writers.forEach((w, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'writer-pill' + (this.state.writerId === w.id ? ' active' : '');
-      btn.textContent = `Mens ${idx + 1}`;
-      btn.title = `${w.label} (${w.style})`;
-      btn.onclick = () => {
-        this.state.writerId = w.id;
-        this._renderActiveItem();
-      };
-      wrap.appendChild(btn);
+  _wrapLines(text, maxCharsPerLine) {
+    if (text.length <= maxCharsPerLine) return [text];
+    const words = text.split(' ');
+    const lines = [];
+    let current = '';
+    for (const w of words) {
+      if (!current) {
+        current = w;
+      } else if (current.length + 1 + w.length <= maxCharsPerLine) {
+        current += ' ' + w;
+      } else {
+        lines.push(current);
+        current = w;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  _renderSchoolSvg() {
+    const svg = document.getElementById('schoolPaperSvg');
+    if (!svg || this.state.styleMode === 'parent') return;
+
+    const item = this._getCurrentItem();
+    const text = item.text;
+    const m = FONT_METRICS[this.state.styleMode] || FONT_METRICS.cursive;
+
+    // Choose comfortable font size & line wrapping based on text length
+    let fontSize = 132;
+    let lines = [text];
+    if (text.length <= 2) {
+      fontSize = 152;
+    } else if (text.length <= 10) {
+      fontSize = 118;
+    } else if (text.length <= 22) {
+      fontSize = 78;
+    } else {
+      fontSize = 62;
+      lines = this._wrapLines(text, 24);
+    }
+
+    const W = 720;
+    const bandHeight = Math.round(fontSize * 1.38);
+    const padTop = 26;
+    const padBottom = 24;
+    const H = Math.max(210, padTop + lines.length * bandHeight + padBottom);
+
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+    const ns = 'http://www.w3.org/2000/svg';
+    svg.innerHTML = '';
+
+    // Background
+    const bg = document.createElementNS(ns, 'rect');
+    bg.setAttribute('width', W);
+    bg.setAttribute('height', H);
+    bg.setAttribute('fill', '#fffdf7');
+    svg.appendChild(bg);
+
+    // Optional slant guides (12 deg slant for verbonden schrift)
+    if (this.state.showSlant) {
+      const dx = Math.tan((12 * Math.PI) / 180) * H;
+      for (let x = -40; x < W + 80; x += 42) {
+        const sl = document.createElementNS(ns, 'line');
+        sl.setAttribute('x1', (x + dx).toFixed(1));
+        sl.setAttribute('y1', '0');
+        sl.setAttribute('x2', String(x));
+        sl.setAttribute('y2', String(H));
+        sl.setAttribute('stroke', 'rgba(148, 163, 184, 0.22)');
+        sl.setAttribute('stroke-width', '1');
+        svg.appendChild(sl);
+      }
+    }
+
+    const addLine = (y, stroke, width, dash = null) => {
+      const l = document.createElementNS(ns, 'line');
+      l.setAttribute('x1', '20');
+      l.setAttribute('x2', String(W - 20));
+      l.setAttribute('y1', y.toFixed(1));
+      l.setAttribute('y2', y.toFixed(1));
+      l.setAttribute('stroke', stroke);
+      l.setAttribute('stroke-width', String(width));
+      if (dash) l.setAttribute('stroke-dasharray', dash);
+      svg.appendChild(l);
+    };
+
+    lines.forEach((lineText, idx) => {
+      const bandTop = padTop + idx * bandHeight;
+      // Place baseline so topY sits cleanly inside bandTop
+      const baseY = bandTop + bandHeight * 0.67;
+      const waistY = baseY - fontSize * m.xH;
+      const topY = baseY - fontSize * m.capH;
+      const bottomY = baseY + fontSize * m.desc;
+
+      // Subtle rompzone tint
+      const zone = document.createElementNS(ns, 'rect');
+      zone.setAttribute('x', '20');
+      zone.setAttribute('y', waistY.toFixed(1));
+      zone.setAttribute('width', String(W - 40));
+      zone.setAttribute('height', (baseY - waistY).toFixed(1));
+      zone.setAttribute('fill', 'rgba(219, 234, 254, 0.28)');
+      svg.appendChild(zone);
+
+      // 4 Dutch ruling lines
+      addLine(topY, '#cbd5e1', 1.1, '5,5');
+      addLine(waistY, '#93c5fd', 1.1, '4,4');
+      addLine(baseY, '#3b82f6', 1.7);
+      addLine(bottomY, '#cbd5e1', 1.1, '5,5');
+
+      // Official Dutch school font text anchored precisely on baseY
+      const txt = document.createElementNS(ns, 'text');
+      txt.setAttribute('x', String(W / 2));
+      txt.setAttribute('y', baseY.toFixed(1));
+      txt.setAttribute('text-anchor', 'middle');
+      txt.setAttribute('fill', '#1e3a8a');
+      txt.setAttribute('font-size', String(fontSize));
+      txt.setAttribute('class', m.className);
+      txt.textContent = lineText;
+      svg.appendChild(txt);
     });
   }
 
@@ -545,41 +668,18 @@ class DutchWritingApp {
       speakDutch(item.text, this.state.stage === 'letters');
     };
 
-    // Play real human pen animation
-    document.getElementById('btnPlayPreview').onclick = () => {
-      this.previewCanvas.playSampleAnimation(null, this.state.slowSpeed ? 2.1 : 1);
-    };
-
-    // Connected vs separated toggle
-    const btnConn = document.getElementById('btnToggleConnected');
-    btnConn.onclick = () => {
-      this.state.connected = !this.state.connected;
-      btnConn.classList.toggle('active', this.state.connected);
-      this._renderActiveItem();
-    };
-
-    // Speed toggle
-    const btnSpeed = document.getElementById('btnToggleSpeed');
-    btnSpeed.onclick = () => {
-      this.state.slowSpeed = !this.state.slowSpeed;
-      btnSpeed.classList.toggle('active', this.state.slowSpeed);
-    };
-
-    // Start dots toggle
-    const btnDots = document.getElementById('btnToggleDots');
-    btnDots.onclick = () => {
-      this.state.showDots = !this.state.showDots;
-      this.previewCanvas.showStartDots = this.state.showDots;
-      this.previewCanvas.render();
-      btnDots.classList.toggle('active', this.state.showDots);
+    // Play parent recorded pen animation
+    document.getElementById('btnPlayParent').onclick = () => {
+      this.previewCanvas.playSampleAnimation(null, 1.4);
     };
 
     // Slant lines toggle
     const btnSlant = document.getElementById('btnToggleSlant');
     btnSlant.onclick = () => {
       this.state.showSlant = !this.state.showSlant;
-      this.previewCanvas.setShowSlant(this.state.showSlant);
       btnSlant.classList.toggle('active', this.state.showSlant);
+      this.previewCanvas.setShowSlant(this.state.showSlant);
+      this._renderSchoolSvg();
     };
 
     // Modals close buttons
@@ -631,7 +731,7 @@ class DutchWritingApp {
         return;
       }
       this.store.saveParentSample(this._parentTarget, rec);
-      this.state.writerId = 'parent';
+      this.state.styleMode = 'parent';
       document.getElementById('parentDialog').close();
       this._renderItemsStrip();
       this._renderActiveItem();
@@ -639,7 +739,7 @@ class DutchWritingApp {
 
     document.getElementById('btnParentDelete').onclick = () => {
       this.store.deleteParentSample(this._parentTarget);
-      this.state.writerId = 'w1';
+      this.state.styleMode = 'cursive';
       document.getElementById('parentDialog').close();
       this._renderItemsStrip();
       this._renderActiveItem();

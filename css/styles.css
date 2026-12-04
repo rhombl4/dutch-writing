@@ -1,3 +1,19 @@
+@font-face {
+  font-family: 'SchoolschriftLG';
+  src: url('../assets/fonts/SchoolschriftLG.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LobloschPennenstreken';
+  src: url('../assets/fonts/Loblosch-Pennenstreken.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #f8f5ef;
   --card: #ffffff;
@@ -453,12 +469,34 @@ button, input {
   border-color: var(--green);
 }
 
-.preview-canvas-wrap {
+.school-paper-wrap {
   position: relative;
   border-radius: 12px;
   overflow: hidden;
   border: 1.5px solid #dfd8ca;
   background: #fffdf7;
+}
+
+.school-paper-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 210px;
+}
+
+.school-text-cursive {
+  font-family: 'SchoolschriftLG', serif;
+  font-feature-settings: "calt" 1, "liga" 1, "rlig" 1;
+  font-variant-ligatures: contextual common-ligatures;
+}
+
+.school-text-block {
+  font-family: 'LobloschPennenstreken', sans-serif;
+}
+
+.font-credit {
+  font-size: 0.72rem;
+  color: var(--muted);
 }
 
 .preview-canvas {
